@@ -17,16 +17,17 @@ mvmr_instr=read_csv("mvmr_instruments.csv")[,-1]
 
 # 2. Format exposure data, include effect and other alleles
 setDT(mvmr_instr)
-
+#save(mvmr_instr, file="data/exposure_instrument.RData")
 
 # 3. Format outcome data
 outcome_dat=read_outcome_data(snps=mvmr_instr$SNP,filename="Maternal_Effect_European_meta_NG2019_2.txt.gz",snp_col="RSID", beta_col = "beta",
                               effect_allele_col = "ea",other_allele_col = "nea" , eaf_col = "eaf", pval_col = "p", phenotype_col = "Birthweight")
-
+#save(outcome_dat, file="data/outcome_instrument.RData")
 
 #  4. Harmonise - new function (CY)
+load("data/exposure_instrument.RData")
+load("data/outcome_instrument.RData")
 mvmr_harm=mv_harmonise_data(mvmr_instr, outcome_dat, harmonise_strictness=2)
-
 
 #  5. Format for mvmr-bma implementation
 bw_beta=mvmr_harm$outcome_beta
